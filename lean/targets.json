@@ -24,6 +24,30 @@
           "value": "确定三方惰性场景中，这条对称的二因果界是否也对所有有限维量子过程成立。"
         }
       },
+      "review": {
+        "boundary_cases": "One-dimensional spaces and rank-deficient matrices are allowed. Each local dimension must be positive, and equality in the inequality counts as saturation.",
+        "correspondence": {
+          "conclusion": "There exists an admissible choice making the expression in equation six strictly negative, equivalently making the conditional sum in equation seven strictly less than minus one.",
+          "correspondence": "Laziness turns the six marginal events into joint events by supplying zero inactive outputs. The Lean trace defines the probabilities and the final expression has the indicated coefficients and strict comparison.",
+          "definitions": "The target encodes the binary lazy scenario, unnormalized complex Choi matrices, positive semidefiniteness, output partial trace, process normalization and the generalized Born trace.",
+          "hypotheses": "The six local dimensions may independently be any positive finite dimensions. The process is valid and each binary instrument is lazy with a channel sum at each setting.",
+          "reviewer": "site-review-gOqOYZTmyQgENPrXugeDUh_yttVK53nVgvh2zgED6aU",
+          "scope": "This is the process matrix question about the named inequality in section 3.2. The same authors separately ask about the all-party facet property of equation ten in section 3.3, which has its own Lean4Human entry.",
+          "source_statement": "Page six section 3.2 of Genuinely Multipartite Noncausality identifies the inequality numbered six and explicitly leaves its violability by process matrices open. Page five gives its expression and its equivalent conditional pair sum."
+        },
+        "dependencies": "The paper cites references four and fourteen for the process matrix formalism. The target states its positivity, normalization and Choi conventions and imports Mathlib for matrices and finite sums.",
+        "domains": "The parties are A, B and C, their settings and formal outcomes are binary, and each input and output system has an arbitrary positive finite complex dimension.",
+        "evidence": {
+          "audit_sha256": "3a4b9ed98c8dedfb9d7951041e6c14c9a24d0563321dc4749cd4ec1502f89006",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45e6f126c821d1c3b92458886e5fa1361172e4ce2bb558cee093802e5d8c62c8"
+        },
+        "nonvacuity": "Six one-dimensional spaces with scalar process one and instruments returning zero at both settings satisfy the process and instrument conditions. The value of the expression in equation six is one.",
+        "preparer": "site-publication-29e7b16a2fe69b8a9433540410c0ce6a404c27dc",
+        "reviewer": "site-review-gOqOYZTmyQgENPrXugeDUh_yttVK53nVgvh2zgED6aU",
+        "source_sha256": "a4c85e8153c93dd75a445dffbd96f35e1c897e4679f80d8f5d4dfed314ee8dd8",
+        "target_digest": "f85b16e8b8c1a0bccf479644b4c874d9df087a1dbaa3a5833423f8e6f1ee73ca"
+      },
       "source": {
         "authors": [
           "Alastair A. Abbott",
@@ -37,7 +61,7 @@
         "revision": "29e7b16a2fe69b8a9433540410c0ce6a404c27dc",
         "sha256": "a4c85e8153c93dd75a445dffbd96f35e1c897e4679f80d8f5d4dfed314ee8dd8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f85b16e8b8c1a0bccf479644b4c874d9df087a1dbaa3a5833423f8e6f1ee73ca"
     }
   }
