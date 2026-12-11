@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-004941-4BC4-CanProcessMatricesViolateTheTripartiteTwoCausalBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the tripartite lazy scenario, parties $A,B,C$ receive binary inputs $x,y,z$ and return binary outputs $a,b,c$. An input of zero forces the corresponding output to be zero. Write $p(abc\\mid xyz)$ for the full joint conditional probability. The laziness rule identifies each marginal in equation (6) with the corresponding full probability below.\n\n$$\n\\begin{aligned}\nI_2(p)={}&1+2\\bigl[p(100\\mid100)+p(010\\mid010)+p(001\\mid001)\\bigr]\\\\\n&-\\bigl[p(110\\mid110)+p(011\\mid011)+p(101\\mid101)\\bigr].\n\\end{aligned}\n$$\n\nDo there exist finite-dimensional local quantum systems, a valid tripartite process matrix, and lazy local instruments that generate a correlation $p$ with $I_2(p)<0$?\n\nEquivalently, can the sum in equation (7) be strictly less than $-1$? Its three terms come from the three pairs of parties. For each pair, add the two single-party probabilities when just the respective party receives input one, then subtract the joint probability that both output one when both receive input one. The third party's input is zero throughout each term.",
+          "title": "Can process matrices violate the tripartite two-causal bound for the sum of conditional LGYNI terms?",
+          "value": "Determines whether this symmetric bound for two-causal correlations also holds for every finite-dimensional quantum process in the tripartite lazy scenario."
+        },
+        "zh": {
+          "statement": "在三方惰性场景中，参与方 $A,B,C$ 接收二元输入 $x,y,z$，并给出二元输出 $a,b,c$。每一方的输入为零时，其输出必为零。用 $p(abc\\mid xyz)$ 表示完整的联合条件概率。按照惰性规则，公式（6）中的各个边缘概率等于下式对应的完整联合条件概率。\n\n$$\n\\begin{aligned}\nI_2(p)={}&1+2\\bigl[p(100\\mid100)+p(010\\mid010)+p(001\\mid001)\\bigr]\\\\\n&-\\bigl[p(110\\mid110)+p(011\\mid011)+p(101\\mid101)\\bigr].\n\\end{aligned}\n$$\n\n是否存在有限维局部量子系统、有效的三方过程矩阵和满足惰性条件的局部量子仪器，使生成的关联 $p$ 满足 $I_2(p)<0$？\n\n等价地，公式（7）的三项之和能否严格小于 $-1$？三项分别对应三对参与方。对每一对，将这两方各自单独收到输入一时输出一的概率相加，再减去两方都收到输入一时同时输出一的概率。计算每一项时，第三方的输入始终为零。",
+          "title": "过程矩阵能否违反三个条件 LGYNI 项之和的三方二因果界？",
+          "value": "确定三方惰性场景中，这条对称的二因果界是否也对所有有限维量子过程成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alastair A. Abbott",
+          "Julian Wechs",
+          "Fabio Costa",
+          "Cyril Branciard"
+        ],
+        "locator": "Section 3.2 on page 6, in the discussion of the two inequalities for which the search found no violation, specifically the inequality numbered six.",
+        "path": "README.md",
+        "prior_credit": "Abbott, Wechs, Costa and Branciard gave the tripartite two-causal inequality, its equivalent expression as a sum of conditional lazy guess your neighbour’s input terms, and a two-causal strategy attaining the bound. Their process matrix search in Section 3.2 left the existence of a violation open.",
+        "revision": "29e7b16a2fe69b8a9433540410c0ce6a404c27dc",
+        "sha256": "a4c85e8153c93dd75a445dffbd96f35e1c897e4679f80d8f5d4dfed314ee8dd8"
+      },
+      "state": "preparing",
+      "target_digest": "f85b16e8b8c1a0bccf479644b4c874d9df087a1dbaa3a5833423f8e6f1ee73ca"
+    }
+  }
 }
