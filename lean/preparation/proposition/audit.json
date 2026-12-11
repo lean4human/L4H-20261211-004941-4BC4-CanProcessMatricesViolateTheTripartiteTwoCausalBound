@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is permitted in any space. The positivity tests exclude every zero-dimensional choice.",
+      "clause": "finite-local-spaces",
+      "conclusion": "The witness may use any of the permitted finite input and output systems in the tripartite process model.",
+      "definitions": "Each party has one input and one output complex space. Finite index types represent their bases, and products index the tensor basis.",
+      "dependencies": "The joint product indices use the paper’s order of parties, with complex entries in the matrices.",
+      "hypotheses": "The three parties are fixed. Each local dimension may independently be any positive finite dimension.",
+      "nonvacuity": "All six dimensions may equal one, yielding nonempty local bases and a nonempty joint basis.",
+      "quantifiers": "Six independent natural numbers are existentially quantified, with a positivity condition for each dimension.",
+      "scope_and_credit": "Page four fixes the three parties. Page six discusses higher-dimensional systems after describing the qubit search.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal and off-diagonal input entries of the identity are respectively one and zero. The equation includes scalar channels.",
+      "clause": "channel-choi-conditions",
+      "conclusion": "A channel is represented by a positive semidefinite Choi matrix with output partial trace equal to the input identity.",
+      "definitions": "The Hermitian condition and the nonnegative quadratic form encode positive semidefiniteness. Summing the output diagonal is the output partial trace.",
+      "dependencies": "The Choi representation connects complete positivity with matrix positivity and trace preservation with the partial trace condition.",
+      "hypotheses": "A channel matrix acts on the input and output product over the complex numbers, in the unnormalized Choi convention.",
+      "nonvacuity": "Every positive input and output dimension admits a channel that discards the input and prepares a fixed unit output state.",
+      "quantifiers": "Hermiticity checks all matrix index pairs. Nonnegativity checks all complex vectors. The partial trace equation checks all input index pairs.",
+      "scope_and_credit": "Section 3.2 cites references four and fourteen for the process matrix formalism. The manuscript makes the local channel condition explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace normalization includes one-dimensional systems and channel matrices that are rank deficient.",
+      "clause": "process-matrix-validity",
+      "conclusion": "The complex trace pairing is exactly one for each allowed triple, which supplies the normalization of a valid process.",
+      "definitions": "The process lives on all six spaces and is positive semidefinite. The index sum computes its trace pairing with the product of local matrices.",
+      "dependencies": "The trace sums the process entry at indices i and j against the tensor-product entry at indices j and i.",
+      "hypotheses": "The three arguments in the normalization implication each satisfy the appropriate local channel predicate.",
+      "nonvacuity": "In the all-scalar case the only channel matrix is one and the scalar process one meets positivity and normalization.",
+      "quantifiers": "One process matrix is chosen. Its normalization quantifies every independently chosen triple of local channels.",
+      "scope_and_credit": "Section 3.2 considers the process matrix formalism, which assumes local quantum mechanics without imposing a global causal order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At setting one either outcome is allowed, including deterministic instruments with one of the two elements zero.",
+      "clause": "binary-lazy-instruments",
+      "conclusion": "The outcome-one element is zero at setting zero. Its associated joint event vanishes at all settings of the other two parties.",
+      "definitions": "Lean indexes setting before outcome. It represents a forbidden outcome with a zero Choi matrix.",
+      "dependencies": "Positivity of the outcome elements and trace preservation of their sum imply the individual trace nonincrease of each element.",
+      "hypotheses": "Every outcome element is positive semidefinite and the two elements for each setting sum to a local channel.",
+      "nonvacuity": "At either setting one can take the outcome-zero element to be any channel and the outcome-one element to be zero.",
+      "quantifiers": "Each local instrument condition ranges over both binary settings and both binary outcomes, independently at each of the three parties.",
+      "scope_and_credit": "Page four section three fixes the lazy convention. Page six section 3.2 describes optimization over local instruments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any zero instrument element gives zero trace. Summing over all outputs at fixed inputs uses the product of the channel sums.",
+      "clause": "joint-probability",
+      "conclusion": "For Hermitian factors the trace pairing is real, so its real part is the joint conditional probability in the inequality.",
+      "definitions": "The matrix index sum computes the trace of the process matrix multiplied by the three-factor tensor product.",
+      "dependencies": "Positive semidefiniteness implies the trace pairing is nonnegative. The channel sums supply total probability one.",
+      "hypotheses": "The factors are the fixed process matrix and the three local elements chosen using their own settings and outcomes.",
+      "nonvacuity": "The fixed-input probabilities sum to one by trace linearity and normalization on channel triples.",
+      "quantifiers": "The function takes every binary output triple and input triple, in the order of parties A, B and C, with outputs before inputs.",
+      "scope_and_credit": "Page four defines joint probabilities. Page six says the process matrix and local operations jointly determine the correlation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton events use the input and output bit strings 100, 010 and 001. The pair events use 110, 011 and 101.",
+      "clause": "equation-six-functional",
+      "conclusion": "The paper’s functional has constant one, coefficient two on each singleton event and coefficient minus one on each pair event.",
+      "definitions": "The other input positions in each single-party or pair event are zero. The lazy convention fixes the corresponding outputs to zero.",
+      "dependencies": "The joint probability definition sets the argument order. The lazy condition supplies all inactive output bits.",
+      "hypotheses": "The marginal-to-joint conversion relies on the zero-output condition for every inactive party.",
+      "nonvacuity": "When every instrument always returns zero, all six events have probability zero and the functional evaluates to one.",
+      "quantifiers": "The six probabilities are evaluated at the listed fixed input settings in the correlation generated by each process witness.",
+      "scope_and_credit": "Page five equation six gives the two-causal bound. Footnote three exhibits a two-causal distribution attaining equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A process attaining equality does not witness strict violation. The qubit search considers a special dimension choice.",
+      "clause": "strict-existence-question",
+      "conclusion": "The target asserts existence of a strict violation. The negation asserts the nonnegative bound for all allowed processes and instruments.",
+      "definitions": "The strict inequality compares the paper’s equation-six functional evaluated at the process-generated probabilities with zero.",
+      "dependencies": "The target combines Choi channel and instrument predicates, process positivity and normalization, and the probability functional.",
+      "hypotheses": "The witnesses must satisfy positive finite dimensions, process positivity and normalization, and all three lazy instrument conditions.",
+      "nonvacuity": "The scalar process and always-zero instruments satisfy the admissibility conditions and yield value one, establishing an inhabited domain.",
+      "quantifiers": "The six dimensions, the process matrix and the three local instruments are existential. Channel normalization for the chosen process is universal.",
+      "scope_and_credit": "Abbott, Wechs, Costa and Branciard explicitly identify equation six on page six and leave its process matrix violability open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair sum of minus one gives value zero for the expression in equation six and saturates the bound.",
+      "clause": "conditional-lgyni-equivalence",
+      "conclusion": "Each single-party probability occurs twice. The pair sum equals the expression in equation six minus one, giving the strict bound below minus one.",
+      "definitions": "Each pair uses the two corresponding single-output probabilities positively and the joint both-one probability negatively.",
+      "dependencies": "Expanding the three pair terms and applying the lazy condition yields precisely the six joint events in the target.",
+      "hypotheses": "For every term the third party has input zero, which fixes its output to zero by the lazy condition.",
+      "nonvacuity": "The admissible scalar strategy always outputting zero has pair sum zero and equation-six value one.",
+      "quantifiers": "The sum ranges over exactly the three unordered pairs of parties in the tripartite system.",
+      "scope_and_credit": "Page five equation seven is the authors’ equivalent form of equation six. Section 3.2 uses it to explain the numerical observations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45e6f126c821d1c3b92458886e5fa1361172e4ce2bb558cee093802e5d8c62c8",
+  "repository": "lean4human/L4H-20261211-004941-4BC4-CanProcessMatricesViolateTheTripartiteTwoCausalBound",
+  "reviewer_operation": "site-review-gOqOYZTmyQgENPrXugeDUh_yttVK53nVgvh2zgED6aU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The arXiv version two question on page six concerns process matrix violations of the named tripartite inequality. The frozen statement keeps all six events from page five, gives the equivalent conditional pair sum and uses the binary lazy convention on page four. The target quantifies the six positive finite dimensions, a valid process and three local instruments under the Choi conditions in the manuscript. Its final strict comparison is the existence direction of the source decision question. The all-party facet conjecture for equation ten on pages six and seven is a separate original question.",
+  "source_digest": "a4c85e8153c93dd75a445dffbd96f35e1c897e4679f80d8f5d4dfed314ee8dd8",
+  "target_id": "proposition"
+}
