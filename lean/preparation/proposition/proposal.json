@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each party $X\\in\\{A,B,C\\}$ has a finite-dimensional complex quantum input space $X_I$ and output space $X_O$. The six dimensions range independently over all positive integers.",
+      "id": "finite-local-spaces",
+      "lean_fragment": "∃ (dAIn dAOut dBIn dBOut dCIn dCOut : ℕ),\n    let A := Fin dAIn × Fin dAOut\n    let B := Fin dBIn × Fin dBOut\n    let C := Fin dCIn × Fin dCOut\n    let Joint := A × (B × C)\n    ∃ (W : Matrix Joint Joint ℂ)\n      (MA : Fin 2 → Fin 2 → Matrix A A ℂ)\n      (MB : Fin 2 → Fin 2 → Matrix B B ℂ)\n      (MC : Fin 2 → Fin 2 → Matrix C C ℂ),\n      let processTrace (a : Matrix A A ℂ) (b : Matrix B B ℂ)\n          (c : Matrix C C ℂ) : ℂ :=\n        Finset.sum Finset.univ (fun i : Joint =>\n          Finset.sum Finset.univ (fun j : Joint =>\n            W i j * a j.1 i.1 * b j.2.1 i.2.1 * c j.2.2 i.2.2))\n      let p (a b c x y z : Fin 2) : ℝ :=\n        (processTrace (MA x a) (MB y b) (MC z c)).re\n      0 < dAIn ∧ 0 < dAOut ∧ 0 < dBIn ∧ 0 < dBOut ∧ 0 < dCIn ∧ 0 < dCOut",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the unnormalized Choi matrix convention. For each party, a channel has a positive semidefinite Choi matrix $T^X$ on $X_I\\otimes X_O$ with $\\operatorname{Tr}_{X_O}T^X=I_{X_I}$.",
+      "id": "channel-choi-conditions",
+      "lean_fragment": "let isPositive {ι : Type} [Fintype ι] (M : Matrix ι ι ℂ) : Prop :=\n    (∀ i j, M j i = star (M i j)) ∧\n      ∀ v : ι → ℂ,\n        0 ≤ (Finset.sum Finset.univ (fun i =>\n          Finset.sum Finset.univ (fun j => star (v i) * M i j * v j))).re\n  let isChannel (dIn dOut : ℕ)\n      (M : Matrix (Fin dIn × Fin dOut) (Fin dIn × Fin dOut) ℂ) : Prop :=\n    isPositive M ∧\n      ∀ i j : Fin dIn,\n        Finset.sum Finset.univ (fun o : Fin dOut => M (i, o) (j, o)) =\n          (if i = j then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A valid process matrix $W$ is positive semidefinite on the tensor product of all six spaces and satisfies\n$$\n\\operatorname{Tr}\\bigl[W(T^A\\otimes T^B\\otimes T^C)\\bigr]=1\n$$\nfor every triple of local channel Choi matrices.",
+      "id": "process-matrix-validity",
+      "lean_fragment": "isPositive W ∧\n        (∀ (CA : Matrix A A ℂ) (CB : Matrix B B ℂ) (CC : Matrix C C ℂ),\n          isChannel dAIn dAOut CA → isChannel dBIn dBOut CB → isChannel dCIn dCOut CC →\n            processTrace CA CB CC = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each party $X$, each setting $s\\in\\{0,1\\}$, and each outcome $r\\in\\{0,1\\}$, the instrument element $M^X_{r\\mid s}$ is a positive semidefinite Choi matrix. For each setting the sum $M^X_{0\\mid s}+M^X_{1\\mid s}$ is a channel Choi matrix. The single allowed outcome at setting zero is represented by $M^X_{1\\mid 0}=0$.",
+      "id": "binary-lazy-instruments",
+      "lean_fragment": "let isLazyInstrument (dIn dOut : ℕ)\n      (M : Fin 2 → Fin 2 → Matrix (Fin dIn × Fin dOut) (Fin dIn × Fin dOut) ℂ) : Prop :=\n    (∀ x a : Fin 2, isPositive (M x a)) ∧\n      (∀ x : Fin 2, isChannel dIn dOut (M x 0 + M x 1)) ∧\n      M 0 1 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conditional probabilities use the process matrix rule\n$$\np(abc\\mid xyz)=\n\\operatorname{Tr}\\bigl[W(M^A_{a\\mid x}\\otimes M^B_{b\\mid y}\\otimes M^C_{c\\mid z})\\bigr].\n$$",
+      "id": "joint-probability",
+      "lean_fragment": "let processTrace (a : Matrix A A ℂ) (b : Matrix B B ℂ)\n          (c : Matrix C C ℂ) : ℂ :=\n        Finset.sum Finset.univ (fun i : Joint =>\n          Finset.sum Finset.univ (fun j : Joint =>\n            W i j * a j.1 i.1 * b j.2.1 i.2.1 * c j.2.2 i.2.2))\n      let p (a b c x y z : Fin 2) : ℝ :=\n        (processTrace (MA x a) (MB y b) (MC z c)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The laziness rule identifies each marginal in equation (6) with the corresponding full probability below.\n\n$$\n\\begin{aligned}\nI_2(p)={}&1+2\\bigl[p(100\\mid100)+p(010\\mid010)+p(001\\mid001)\\bigr]\\\\\n&-\\bigl[p(110\\mid110)+p(011\\mid011)+p(101\\mid101)\\bigr].\n\\end{aligned}\n$$",
+      "id": "equation-six-functional",
+      "lean_fragment": "1 + 2 * (p 1 0 0 1 0 0 + p 0 1 0 0 1 0 + p 0 0 1 0 0 1) -\n          (p 1 1 0 1 1 0 + p 0 1 1 0 1 1 + p 1 0 1 1 0 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist finite-dimensional local quantum systems, a valid tripartite process matrix, and lazy local instruments that generate a correlation $p$ with $I_2(p)<0$?",
+      "id": "strict-existence-question",
+      "lean_fragment": "∃ (dAIn dAOut dBIn dBOut dCIn dCOut : ℕ),\n    let A := Fin dAIn × Fin dAOut\n    let B := Fin dBIn × Fin dBOut\n    let C := Fin dCIn × Fin dCOut\n    let Joint := A × (B × C)\n    ∃ (W : Matrix Joint Joint ℂ)\n      (MA : Fin 2 → Fin 2 → Matrix A A ℂ)\n      (MB : Fin 2 → Fin 2 → Matrix B B ℂ)\n      (MC : Fin 2 → Fin 2 → Matrix C C ℂ),\n      let processTrace (a : Matrix A A ℂ) (b : Matrix B B ℂ)\n          (c : Matrix C C ℂ) : ℂ :=\n        Finset.sum Finset.univ (fun i : Joint =>\n          Finset.sum Finset.univ (fun j : Joint =>\n            W i j * a j.1 i.1 * b j.2.1 i.2.1 * c j.2.2 i.2.2))\n      let p (a b c x y z : Fin 2) : ℝ :=\n        (processTrace (MA x a) (MB y b) (MC z c)).re\n      0 < dAIn ∧ 0 < dAOut ∧ 0 < dBIn ∧ 0 < dBOut ∧ 0 < dCIn ∧ 0 < dCOut ∧\n        isPositive W ∧\n        (∀ (CA : Matrix A A ℂ) (CB : Matrix B B ℂ) (CC : Matrix C C ℂ),\n          isChannel dAIn dAOut CA → isChannel dBIn dBOut CB → isChannel dCIn dCOut CC →\n            processTrace CA CB CC = 1) ∧\n        isLazyInstrument dAIn dAOut MA ∧\n        isLazyInstrument dBIn dBOut MB ∧\n        isLazyInstrument dCIn dCOut MC ∧\n        1 + 2 * (p 1 0 0 1 0 0 + p 0 1 0 0 1 0 + p 0 0 1 0 0 1) -\n          (p 1 1 0 1 1 0 + p 0 1 1 0 1 1 + p 1 0 1 1 0 1) < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, can the sum in equation (7) be strictly less than $-1$? Its three terms come from the three pairs of parties. For each pair, add the two single-party probabilities when just the respective party receives input one, then subtract the joint probability that both output one when both receive input one. The third party's input is zero throughout each term.",
+      "id": "conditional-lgyni-equivalence",
+      "lean_fragment": "1 + 2 * (p 1 0 0 1 0 0 + p 0 1 0 0 1 0 + p 0 0 1 0 0 1) -\n          (p 1 1 0 1 1 0 + p 0 1 1 0 1 1 + p 1 0 1 1 0 1) < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-29e7b16a2fe69b8a9433540410c0ce6a404c27dc",
+  "reading": {
+    "en": {
+      "contribution": "The target states the existence of a valid process matrix and three lazy instruments that yield a strict violation. It includes all positive finite input and output dimensions and fixes the order of parties in the joint probabilities.",
+      "credit": "Alastair A. Abbott, Julian Wechs, Fabio Costa and Cyril Branciard derived the two-causal bound, expressed it as a sum of three conditional lazy guess your neighbour’s input terms, and exhibited a two-causal strategy attaining it. Their process matrix search left the possibility of a violation open.",
+      "motivation": "The inequality detects tripartite correlations that cannot be explained by a causal order between two groups. The question asks whether finite-dimensional quantum processes can generate a correlation violating this particular bound.",
+      "statement": "In the tripartite lazy scenario, parties $A,B,C$ receive binary inputs $x,y,z$ and return binary outputs $a,b,c$. An input of zero forces the corresponding output to be zero. Write $p(abc\\mid xyz)$ for the full joint conditional probability. The laziness rule identifies each marginal in equation (6) with the corresponding full probability below.\n\n$$\n\\begin{aligned}\nI_2(p)={}&1+2\\bigl[p(100\\mid100)+p(010\\mid010)+p(001\\mid001)\\bigr]\\\\\n&-\\bigl[p(110\\mid110)+p(011\\mid011)+p(101\\mid101)\\bigr].\n\\end{aligned}\n$$\n\nDo there exist finite-dimensional local quantum systems, a valid tripartite process matrix, and lazy local instruments that generate a correlation $p$ with $I_2(p)<0$?\n\nEquivalently, can the sum in equation (7) be strictly less than $-1$? Its three terms come from the three pairs of parties. For each pair, add the two single-party probabilities when just the respective party receives input one, then subtract the joint probability that both output one when both receive input one. The third party's input is zero throughout each term.",
+      "title": "Can process matrices violate the tripartite two-causal bound for the sum of conditional LGYNI terms?"
+    },
+    "zh": {
+      "contribution": "形式化目标断言存在有效的三方过程矩阵及三套惰性仪器，使生成的关联严格违反该界。六个局部输入输出维数独立取任意正整数，联合概率按固定的参与方顺序记录输入和输出。",
+      "credit": "Alastair A. Abbott、Julian Wechs、Fabio Costa 和 Cyril Branciard 给出了二因果界、三个条件惰性猜邻居输入项的等价表达，以及达到该界的二因果策略。他们在过程矩阵的数值搜索后将可违反性留作开放问题。",
+      "motivation": "这条不等式可检验三方关联能否由两个组之间的因果顺序解释。原作者追问有限维量子过程能否生成严格违反这条界的关联。",
+      "statement": "在三方惰性场景中，参与方 $A,B,C$ 接收二元输入 $x,y,z$，并给出二元输出 $a,b,c$。每一方的输入为零时，其输出必为零。用 $p(abc\\mid xyz)$ 表示完整的联合条件概率。按照惰性规则，公式（6）中的各个边缘概率等于下式对应的完整联合条件概率。\n\n$$\n\\begin{aligned}\nI_2(p)={}&1+2\\bigl[p(100\\mid100)+p(010\\mid010)+p(001\\mid001)\\bigr]\\\\\n&-\\bigl[p(110\\mid110)+p(011\\mid011)+p(101\\mid101)\\bigr].\n\\end{aligned}\n$$\n\n是否存在有限维局部量子系统、有效的三方过程矩阵和满足惰性条件的局部量子仪器，使生成的关联 $p$ 满足 $I_2(p)<0$？\n\n等价地，公式（7）的三项之和能否严格小于 $-1$？三项分别对应三对参与方。对每一对，将这两方各自单独收到输入一时输出一的概率相加，再减去两方都收到输入一时同时输出一的概率。计算每一项时，第三方的输入始终为零。",
+      "title": "过程矩阵能否违反三个条件 LGYNI 项之和的三方二因果界？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-004941-4BC4-CanProcessMatricesViolateTheTripartiteTwoCausalBound",
+  "review_scope": {
+    "boundary_cases": "One-dimensional spaces and rank-deficient matrices are allowed. Each local dimension must be positive, and equality in the inequality counts as saturation.",
+    "correspondence": {
+      "conclusion": "There exists an admissible choice making the expression in equation six strictly negative, equivalently making the conditional sum in equation seven strictly less than minus one.",
+      "correspondence": "Laziness turns the six marginal events into joint events by supplying zero inactive outputs. The Lean trace defines the probabilities and the final expression has the indicated coefficients and strict comparison.",
+      "definitions": "The target encodes the binary lazy scenario, unnormalized complex Choi matrices, positive semidefiniteness, output partial trace, process normalization and the generalized Born trace.",
+      "hypotheses": "The six local dimensions may independently be any positive finite dimensions. The process is valid and each binary instrument is lazy with a channel sum at each setting.",
+      "reviewer": "site-review-gOqOYZTmyQgENPrXugeDUh_yttVK53nVgvh2zgED6aU",
+      "scope": "This is the process matrix question about the named inequality in section 3.2. The same authors separately ask about the all-party facet property of equation ten in section 3.3, which has its own Lean4Human entry.",
+      "source_statement": "Page six section 3.2 of Genuinely Multipartite Noncausality identifies the inequality numbered six and explicitly leaves its violability by process matrices open. Page five gives its expression and its equivalent conditional pair sum."
+    },
+    "dependencies": "The paper cites references four and fourteen for the process matrix formalism. The target states its positivity, normalization and Choi conventions and imports Mathlib for matrices and finite sums.",
+    "domains": "The parties are A, B and C, their settings and formal outcomes are binary, and each input and output system has an arbitrary positive finite complex dimension.",
+    "nonvacuity": "Six one-dimensional spaces with scalar process one and instruments returning zero at both settings satisfy the process and instrument conditions. The value of the expression in equation six is one.",
+    "preparer": "site-publication-29e7b16a2fe69b8a9433540410c0ce6a404c27dc",
+    "reviewer": "site-review-gOqOYZTmyQgENPrXugeDUh_yttVK53nVgvh2zgED6aU",
+    "source_sha256": "a4c85e8153c93dd75a445dffbd96f35e1c897e4679f80d8f5d4dfed314ee8dd8",
+    "target_digest": "f85b16e8b8c1a0bccf479644b4c874d9df087a1dbaa3a5833423f8e6f1ee73ca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alastair A. Abbott",
+      "Julian Wechs",
+      "Fabio Costa",
+      "Cyril Branciard"
+    ],
+    "locator": "Section 3.2 on page 6, in the discussion of the two inequalities for which the search found no violation, specifically the inequality numbered six.",
+    "path": "README.md",
+    "prior_credit": "Abbott, Wechs, Costa and Branciard gave the tripartite two-causal inequality, its equivalent expression as a sum of conditional lazy guess your neighbour’s input terms, and a two-causal strategy attaining the bound. Their process matrix search in Section 3.2 left the existence of a violation open.",
+    "revision": "29e7b16a2fe69b8a9433540410c0ce6a404c27dc",
+    "sha256": "a4c85e8153c93dd75a445dffbd96f35e1c897e4679f80d8f5d4dfed314ee8dd8"
+  },
+  "source_digest": "a4c85e8153c93dd75a445dffbd96f35e1c897e4679f80d8f5d4dfed314ee8dd8",
+  "sources": {
+    "README.md": {
+      "sha256": "a4c85e8153c93dd75a445dffbd96f35e1c897e4679f80d8f5d4dfed314ee8dd8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isPositive {ι : Type} [Fintype ι] (M : Matrix ι ι ℂ) : Prop :=\n    (∀ i j, M j i = star (M i j)) ∧\n      ∀ v : ι → ℂ,\n        0 ≤ (Finset.sum Finset.univ (fun i =>\n          Finset.sum Finset.univ (fun j => star (v i) * M i j * v j))).re\n  let isChannel (dIn dOut : ℕ)\n      (M : Matrix (Fin dIn × Fin dOut) (Fin dIn × Fin dOut) ℂ) : Prop :=\n    isPositive M ∧\n      ∀ i j : Fin dIn,\n        Finset.sum Finset.univ (fun o : Fin dOut => M (i, o) (j, o)) =\n          (if i = j then 1 else 0)\n  let isLazyInstrument (dIn dOut : ℕ)\n      (M : Fin 2 → Fin 2 → Matrix (Fin dIn × Fin dOut) (Fin dIn × Fin dOut) ℂ) : Prop :=\n    (∀ x a : Fin 2, isPositive (M x a)) ∧\n      (∀ x : Fin 2, isChannel dIn dOut (M x 0 + M x 1)) ∧\n      M 0 1 = 0\n  ∃ (dAIn dAOut dBIn dBOut dCIn dCOut : ℕ),\n    let A := Fin dAIn × Fin dAOut\n    let B := Fin dBIn × Fin dBOut\n    let C := Fin dCIn × Fin dCOut\n    let Joint := A × (B × C)\n    ∃ (W : Matrix Joint Joint ℂ)\n      (MA : Fin 2 → Fin 2 → Matrix A A ℂ)\n      (MB : Fin 2 → Fin 2 → Matrix B B ℂ)\n      (MC : Fin 2 → Fin 2 → Matrix C C ℂ),\n      let processTrace (a : Matrix A A ℂ) (b : Matrix B B ℂ)\n          (c : Matrix C C ℂ) : ℂ :=\n        Finset.sum Finset.univ (fun i : Joint =>\n          Finset.sum Finset.univ (fun j : Joint =>\n            W i j * a j.1 i.1 * b j.2.1 i.2.1 * c j.2.2 i.2.2))\n      let p (a b c x y z : Fin 2) : ℝ :=\n        (processTrace (MA x a) (MB y b) (MC z c)).re\n      0 < dAIn ∧ 0 < dAOut ∧ 0 < dBIn ∧ 0 < dBOut ∧ 0 < dCIn ∧ 0 < dCOut ∧\n        isPositive W ∧\n        (∀ (CA : Matrix A A ℂ) (CB : Matrix B B ℂ) (CC : Matrix C C ℂ),\n          isChannel dAIn dAOut CA → isChannel dBIn dBOut CB → isChannel dCIn dCOut CC →\n            processTrace CA CB CC = 1) ∧\n        isLazyInstrument dAIn dAOut MA ∧\n        isLazyInstrument dBIn dBOut MB ∧\n        isLazyInstrument dCIn dCOut MC ∧\n        1 + 2 * (p 1 0 0 1 0 0 + p 0 1 0 0 1 0 + p 0 0 1 0 0 1) -\n          (p 1 1 0 1 1 0 + p 0 1 1 0 1 1 + p 1 0 1 1 0 1) < 0\n",
+    "state": "preparing",
+    "target_digest": "f85b16e8b8c1a0bccf479644b4c874d9df087a1dbaa3a5833423f8e6f1ee73ca"
+  },
+  "target_id": "proposition"
+}
